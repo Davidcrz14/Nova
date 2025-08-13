@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables CSS para el tema */
+:root {
+  --color-terminal-bg: #0d1117;
+  --color-terminal-surface: #161b22;
+  --color-terminal-border: #30363d;
+  --color-terminal-text: #f0f6fc;
+  --color-terminal-muted: #8b949e;
+  --color-terminal-accent: #58a6ff;
+  --color-terminal-success: #3fb950;
+  --color-terminal-warning: #d29922;
+  --color-terminal-error: #f85149;
+  --color-warp-primary: #6366f1;
+}
+
+/* Estilos base */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Clases de utilidad personalizadas */
+@layer components {
+  .btn-primary {
+    @apply bg-warp-primary hover:bg-warp-primary/80 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-terminal-surface hover:bg-terminal-border/30 text-terminal-text border border-terminal-border font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-terminal-border/30 text-terminal-text transition-colors;
+  }
+
+  .terminal-header {
+    @apply flex items-center justify-between p-3 bg-terminal-surface border-b border-terminal-border;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-terminal-border) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-terminal-border);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-terminal-muted);
+  }
+
+  .loading-spinner {
+    @apply w-6 h-6 border-2 border-terminal-border border-t-warp-primary rounded-full animate-spin;
+  }
+}
+
+/* Animaciones personalizadas */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.2s ease-out;
+}
+
+/* Clases de color personalizadas */
+.bg-terminal-bg { background-color: var(--color-terminal-bg); }
+.bg-terminal-surface { background-color: var(--color-terminal-surface); }
+.bg-terminal-border { background-color: var(--color-terminal-border); }
+.bg-warp-primary { background-color: var(--color-warp-primary); }
+
+.text-terminal-text { color: var(--color-terminal-text); }
+.text-terminal-muted { color: var(--color-terminal-muted); }
+.text-terminal-accent { color: var(--color-terminal-accent); }
+.text-terminal-success { color: var(--color-terminal-success); }
+.text-terminal-warning { color: var(--color-terminal-warning); }
+.text-terminal-error { color: var(--color-terminal-error); }
+.text-warp-primary { color: var(--color-warp-primary); }
+.text-warp-accent { color: var(--color-warp-primary); }
+
+.border-terminal-border { border-color: var(--color-terminal-border); }
+.border-warp-primary { border-color: var(--color-warp-primary); }
+
+/* Utilidades adicionales */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
