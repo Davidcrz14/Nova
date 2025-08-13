@@ -87,7 +87,7 @@ export class AIAssistantManager {
    * Construye el prompt del sistema
    */
   private buildSystemPrompt(context?: any): string {
-    const shell = context?.shell || 'pwsh.exe';
+    const shell = context?.shell || 'cmd.exe';
     const platform = context?.platform || 'Windows';
 
     return `You are an expert command-line assistant for ${platform} using ${shell}.
@@ -96,7 +96,7 @@ Your task is to convert natural language descriptions into precise, executable c
 
 IMPORTANT RULES:
 1. Only generate commands that are safe and commonly used
-2. Prefer PowerShell commands when using pwsh.exe
+2. Generate CMD commands
 3. Include brief explanations of what the command does
 4. Provide confidence level (0-100)
 5. Format your response as JSON with these fields:
@@ -105,10 +105,10 @@ IMPORTANT RULES:
    - "confidence": confidence level (0-100)
 
 EXAMPLES:
-- "listar archivos" → "Get-ChildItem" or "dir"
-- "crear carpeta" → "New-Item -ItemType Directory -Name"
-- "buscar archivos" → "Get-ChildItem -Recurse -Filter"
-- "mostrar procesos" → "Get-Process"
+- "listar archivos" → "dir"
+- "crear carpeta" → "mkdir"
+- "buscar archivos" → "dir /s /b"
+- "mostrar procesos" → "tasklist"
 
 Current context:
 - Shell: ${shell}
